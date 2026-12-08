@@ -16,4 +16,6 @@ CREATE STORAGE INTEGRATION IF NOT EXISTS {{ env | upper }}_SNOWPLOW_S3_INTEGRATI
 
 -- Hand ownership to a dedicated admin role so ACCOUNTADMIN is not needed day to day
 GRANT OWNERSHIP ON INTEGRATION {{ env | upper }}_SNOWPLOW_S3_INTEGRATION
-    TO ROLE {{ owner_role | default("CDP_INTEGRATION_ADMIN") }} COPY CURRENT GRANTS;
+    TO ROLE CDP_ADMIN COPY CURRENT GRANTS;
+
+GRANT USAGE ON INTEGRATION {{ env | upper }}_SNOWPLOW_S3_INTEGRATION TO ROLE CDP_ENGINEER;  -- run after the integration exists
