@@ -6,6 +6,8 @@ snowflake/ddl/integrations/deploy_storage_integration.sql
 *.local.sql
 *.local.yml
 *.local.yaml
+*.local.env
+!*.local.env.example
 .env
 .env.*
 !.env.example
