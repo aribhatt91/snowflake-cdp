@@ -1,0 +1,10 @@
+terraform {
+  required_version = ">= 1.10"
+  required_providers {
+    snowflake = {
+      source                = "snowflakedb/snowflake"
+      version               = "~> 2.19"
+      configuration_aliases = [snowflake.cdp_admin]
+    }
+  }
+}

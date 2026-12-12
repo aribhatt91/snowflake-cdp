@@ -1,0 +1,13 @@
+# Copy to terraform.tfvars (git-ignored) and fill in.
+aws_region     = "<aws-region>"
+aws_account_id = "<12-digit-account-id>"
+s3_bucket      = "<snowplow-dev-bucket>"
+s3_prefix      = "snowplow/"
+
+# Leave empty on the first apply. Then:
+#   terraform output -raw snowflake_iam_user_arn
+# paste the value here and apply again.
+snowflake_iam_user_arn = ""
+
+data_retention_days = 1
+drop_public_schema  = false

@@ -1,0 +1,6 @@
+# Copy to backend.hcl and fill in. backend.hcl is git-ignored.
+bucket       = "<terraform-state-bucket>"
+key          = "snowflake-cdp/account/terraform.tfstate"
+region       = "<aws-region>"
+encrypt      = true
+use_lockfile = true
